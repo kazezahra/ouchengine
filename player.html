@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🔥 PLAY - OUCH DETECTOR 💯</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+
+  <!-- Join Screen -->
+  <div id="join-screen">
+    <h1>📲 JOIN GAME</h1>
+    <input type="text" id="player-name" placeholder="Enter your name...">
+    
+    <h3 style="margin-top:20px; font-size:1.2rem; color:var(--accent-2);">CHOOSE AVATAR</h3>
+    <div id="avatar-selection" style="display:flex; justify-content:center; gap:10px; margin-bottom:20px;">
+      <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Pindi" class="avatar-opt" data-url="https://api.dicebear.com/7.x/bottts/svg?seed=Pindi" width="60" height="60" style="border: 3px solid var(--accent); border-radius:10px; background:white; cursor:pointer;">
+      <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Burger" class="avatar-opt" data-url="https://api.dicebear.com/7.x/bottts/svg?seed=Burger" width="60" height="60" style="border: 3px solid transparent; border-radius:10px; background:white; cursor:pointer;">
+      <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Charsi" class="avatar-opt" data-url="https://api.dicebear.com/7.x/bottts/svg?seed=Charsi" width="60" height="60" style="border: 3px solid transparent; border-radius:10px; background:white; cursor:pointer;">
+      <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Ustaad" class="avatar-opt" data-url="https://api.dicebear.com/7.x/bottts/svg?seed=Ustaad" width="60" height="60" style="border: 3px solid transparent; border-radius:10px; background:white; cursor:pointer;">
+    </div>
+    
+    <button id="join-btn">ENTER CHAOS 🚀</button>
+  </div>
+
+  <!-- Waiting Screen (Lobby) -->
+  <div id="waiting-screen" class="hidden">
+    <h1>WAITING FOR CHAOS... ⏱️</h1>
+    <p>Look at the big screen and wait for the host to start!</p>
+  </div>
+
+  <!-- Role Reveal Screen (Active Game) -->
+  <div id="role-screen" class="hidden">
+    <h1 id="role-title">ROLE REVEAL</h1>
+    <p id="role-desc" style="font-size:1.5rem; margin-bottom:20px;"></p>
+    <div id="saboteur-words" class="hidden" style="background:#440000; padding:15px; border-radius:10px; border:2px solid red;">
+      <h3 style="color:red; margin-bottom:10px;">YOUR SECRET MISSION:</h3>
+      <p style="color:white; font-size:1.1rem; margin-bottom:10px;">Say this sentence clearly into the Host's microphone to trigger the OUCH alarm. Try to act natural so they don't guess the word!</p>
+      <p id="word-list" style="color:yellow; font-family:var(--font-main); font-size:1.5rem; font-weight:bold; border: 2px dashed yellow; padding: 10px;"></p>
+    </div>
+    <div id="feedback-message"></div>
+  </div>
+
+  <!-- Guessing Screen -->
+  <div id="guessing-screen" class="hidden">
+    <h1 id="countdown-text" class="urgent">20</h1>
+    <h2 class="urgent">WHAT WAS THE WORD?!</h2>
+    <input type="text" id="guess-input" placeholder="Type fast..." autocomplete="off">
+    <button id="submit-guess-btn">SUBMIT 👊</button>
+  </div>
+
+  <script src="player.js"></script>
+</body>
+</html>

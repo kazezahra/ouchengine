@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔥 LAHORI OUCH DETECTOR - HOST 💯</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lobby Overlay -->
+  <div id="lobby-overlay">
+    <h1>🔥 LAHORI OUCH DETECTOR 💯</h1>
+    <h2 style="color:white; margin-bottom: 20px;">(HOST SCREEN)</h2>
+    
+    <div class="lobby-step" id="step-1">
+      <p>STEP 1: UPLOAD APNA SOUND</p>
+      <div class="upload-container">
+        <label for="audio-upload" class="upload-label">📁 CHOOSE OUCH SOUND (MP3/WAV)</label>
+        <input type="file" id="audio-upload" accept="audio/*">
+        <div id="upload-status">No file selected bhai...</div>
+      </div>
+    </div>
+
+    <div class="lobby-step disabled-step" id="step-2">
+      <p>STEP 2: MIC TEST (Say "TEST")</p>
+      <button id="test-mic-btn" disabled>TEST MIC 🎤</button>
+      <div id="test-mic-status">Waiting...</div>
+      <p id="test-mic-transcript"></p>
+    </div>
+
+    <div class="lobby-step disabled-step" id="step-3">
+      <p>STEP 3: PLAYERS JOIN ON PHONES</p>
+      <div style="background: yellow; color: black; padding: 20px; font-size: 2rem; border-radius: 10px; margin-bottom: 20px; font-family: var(--font-meme);">
+        PLAYERS, GO TO:<br>
+        <strong id="dynamic-player-link" style="color: red; text-decoration: underline; font-size: 1.5rem; word-break: break-all;">/player.html</strong>
+      </div>
+      <p style="color: yellow; margin-bottom: 10px;">Waiting for players (Max 4)...</p>
+      <ul id="lobby-players-list">
+        <!-- Connected players from phones inject here -->
+      </ul>
+      <button id="start-btn" disabled>START GAME 🚀</button>
+      <button id="start-btn" disabled>START GAME 🚀</button>
+    </div>
+  </div>
+
+  <!-- Giant OUCH flash overlay -->
+  <div id="ouch-flash">SYSTUMMM 🔥</div>
+  <div id="bonus-flash">🤑 LEVEL HAI BHAI KA 🤑</div>
+
+  <div id="app-container" class="hidden">
+    <!-- Saboteur Warning Banner -->
+    <div id="saboteur-warning" style="background:darkred; color:white; padding:15px; font-size:1.5rem; font-weight:bold; text-align:center; box-shadow:0 5px 15px rgba(255,0,0,0.3); border-bottom:3px solid red; animation: pulse 2s infinite;">
+      ⚠️ THERE IS 1 SABOTEUR AMONG YOU ⚠️
+    </div>
+
+    <header id="banner">
+      <h1>🔥 TIKTOK CHAOS ENGINE 💯</h1>
+      <div id="chaos-meter-container">
+        MAHAUL (CHAOS): <span id="chaos-meter">0%</span> 🐍
+      </div>
+    </header>
+
+    <div id="main-content" class="centered-layout">
+      <!-- Wall of Shame/Fame (Top left) -->
+      <section id="wall-of-shame" style="position:absolute; left:20px; top:220px; background:rgba(0,0,0,0.8); border:3px solid var(--accent); padding:15px; border-radius:10px; text-align:center;">
+        <h3 style="color:var(--accent); font-family:var(--font-meme); margin-bottom:10px;">WALL OF SHAME & FAME</h3>
+        <div style="margin-bottom:10px;">
+          <p style="color:yellow; font-weight:bold; margin-bottom:5px;">👑 WAZIR-E-AZAM</p>
+          <div id="fame-player">Waiting...</div>
+        </div>
+        <hr style="border-color:#555; margin:10px 0;">
+        <div>
+          <p style="color:red; font-weight:bold; margin-bottom:5px;">🤡 CERTIFIED CHARSI</p>
+          <div id="shame-player">Waiting...</div>
+        </div>
+      </section>
+
+      <!-- Centered: Scoreboard -->
+      <section id="scoreboard-panel">
+        <h2>👥 PINDI BOYZ LEADERBOARD</h2>
+        <ul id="players-list" class="horizontal-list">
+          <!-- Players will be injected here -->
+        </ul>
+      </section>
+    </div>
+
+    <!-- Dynamic Guessing Overlay (Pops up during guessing phase) -->
+    <div id="guessing-overlay" class="hidden">
+      <div class="guessing-content" id="guessing-content-box">
+        <div id="round-status">
+          <h2 id="status-text">CHUP KAR KE WAIT KAR...</h2>
+          <div id="timer-display">--</div>
+        </div>
+        <div id="guessing-area">
+          <h2>KITNI DAFFA BAJA?! KYA WORD THA?! 😡</h2>
+          <p style="text-align: center; color: white; font-size: 1.5rem; margin-top: 10px;">LOOK AT YOUR PHONES TO GUESS!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memes -->
+    <div id="meme-text">...</div>
+
+    <!-- Bottom: Live Transcript -->
+    <!-- Bottom: Live Transcript -->
+    <footer id="transcript-panel" style="bottom: 20px;">
+      <h3>🎤 KYA BAKWAAS CHAL RAHI HAI</h3>
+      <p id="live-transcript">Sunaai nahi de raha...</p>
+    </footer>
+  </div>
+
+  <!-- Global Debug Override for Noisy Environments -->
+  <div id="global-debug" style="position: fixed; bottom: 10px; right: 10px; z-index: 9999; background: rgba(0,0,0,0.8); padding: 10px; border: 2px solid #555; border-radius: 10px; text-align: right;">
+    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px; font-family: sans-serif;">NOISY ENVIRONMENT? OVERRIDE MIC 👇</p>
+    <input type="text" id="debug-mic-input" placeholder="Type trigger word..." style="padding: 5px; background: #222; border: 1px solid #777; color: white;" />
+    <button id="debug-mic-btn" style="padding: 5px 10px; background: var(--accent); color: #000; font-weight: bold; cursor: pointer;">SEND</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
